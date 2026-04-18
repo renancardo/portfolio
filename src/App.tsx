@@ -1,121 +1,77 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import metadata from '../content/metadata/metadata.json'
+import experience from '../content/work/experience.json'
+import avatarSrc from '../content/media/profile5.jpeg'
+import cvHref from '../content/cv/RenanCardosoResume.pdf?url'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function formatRange(start: string, end: string | null) {
+  const fmt = (ym: string) =>
+    new Date(`${ym}-01`).toLocaleDateString('en-US', {
+      month: 'short',
+      year: 'numeric',
+    })
+  return `${fmt(start)} – ${end ? fmt(end) : 'Present'}`
 }
 
-export default App
+export default function App() {
+  return (
+    <main className="page">
+      <header className="hero">
+        <img
+          className="hero__avatar"
+          src={avatarSrc}
+          width={120}
+          height={120}
+          alt=""
+        />
+        <p className="hero__role">{metadata.role}</p>
+        <h1 className="hero__name">{metadata.name}</h1>
+        <p className="hero__meta">
+          {metadata.location} ·{' '}
+          <a href={`mailto:${metadata.email}`}>{metadata.email}</a>
+        </p>
+        <div className="hero__actions">
+          <a
+            className="button button--primary"
+            href={metadata.accounts.linkedin}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            LinkedIn
+          </a>
+          <a className="button" href={cvHref} download>
+            Download resume
+          </a>
+        </div>
+      </header>
+
+      <section className="section" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <p className="section__text">{metadata.summary}</p>
+      </section>
+
+      <section className="section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul className="roles">
+          {experience.positions.map((job) => (
+            <li key={`${job.company}-${job.start}`} className="role">
+              <div className="role__header">
+                <div>
+                  <h3 className="role__title">{job.title}</h3>
+                  <p className="role__company">{job.company}</p>
+                </div>
+                <p className="role__dates">{formatRange(job.start, job.end)}</p>
+              </div>
+              <p className="role__location">{job.location}</p>
+              <ul className="role__highlights">
+                {job.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  )
+}
