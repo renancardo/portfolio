@@ -1,0 +1,17 @@
+{
+    "summary": "Software engineer with 7+ years of experience shipping e-commerce, social, and educational mobile apps, plus web dashboards and landing pages. I work across React Native, React, Next.js, TypeScript, and Tailwind on the frontend, and Node, Nest.js, Redis, AppSync, and DynamoDB on the backend. I also draw on native Android and iOS experience to deliver solid cross-platform products.",
+    "accounts": {
+      "linkedin": "https://www.linkedin.com/in/renan-aug-cardoso/",
+      "github": "https://github.com/renancardo/",
+      "twitter": "https://x.com/cardoso_ra"
+    },
+    "name": "Renan Cardoso",
+    "phone": "+55 11 94321-7014",
+    "cv": "content/cv/RenanCardosoResume.pdf",
+    "location": "São Paulo, Brazil",
+    "role": "Software Engineer",
+    "title": "Renan's Portfolio",
+    "avatar": "content/media/profile5.jpeg",
+    "email": "renansni1601@gmail.com"
+
+  }

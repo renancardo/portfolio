@@ -1,0 +1,68 @@
+{
+  "positions": [
+    {
+      "company": "FullStack Labs",
+      "title": "Full Stack Developer",
+      "location": "Remote",
+      "start": "2022-06",
+      "end": null,
+      "highlights": [
+        "Developed and maintained mobile applications with React Native, TypeScript, and GraphQL, with strong state management and real-time data handling.",
+        "Delivered responsive web UIs with React, Next.js, TanStack, Tailwind CSS, and Playwright; collaborated with designers and product managers.",
+        "Mentored junior developers through code reviews and training sessions.",
+        "Implemented automated testing with Appium and BrowserStack, raising test coverage from 30% to 75%.",
+        "Led Redis adoption as an in-memory store in a Nest.js microservice, cutting API response times by about 80%.",
+        "Published and maintained private React Native libraries used by 50+ integrators and consumed by 500k+ users."
+      ]
+    },
+    {
+      "company": "Going2 Corporation S.A",
+      "title": "Mobile Developer",
+      "location": "Remote",
+      "start": "2021-09",
+      "end": "2022-06",
+      "highlights": [
+        "Built an e-commerce social mobile app with React Native and TypeScript: browse, search, and purchase with credit card payments.",
+        "Shipped onboarding with animations and an intuitive flow for a stronger first-time user experience.",
+        "Developed custom UI components including navigation bar, reusable progress bar, and pop-ups.",
+        "Integrated closely with backend teams for server–mobile alignment; owned iOS/Android environment configuration and release process."
+      ]
+    },
+    {
+      "company": "Deloitte",
+      "title": "ServiceNow Developer",
+      "location": "Remote",
+      "start": "2021-01",
+      "end": "2021-09",
+      "highlights": [
+        "Used Integration Hub to query REST and SOAP services.",
+        "Implemented integrations between ServiceNow and SAP.",
+        "Built complex workflows with Flow Designer; contributed to product requirements with customers.",
+        "Customized HR Service Portal pages and widgets; implemented server-side business logic with JavaScript."
+      ]
+    },
+    {
+      "company": "Accenture",
+      "title": "Technical Consulting",
+      "location": "Remote",
+      "start": "2020-04",
+      "end": "2021-01",
+      "highlights": [
+        "Developed a healthcare chatbot in React (TypeScript) connected to a Django backend—24/7 support, screening, and appointment scheduling for client clinics.",
+        "Configured and customized ServiceNow for multinational clients in telecom and mining; delivered ITSM and ITBM solutions end to end."
+      ]
+    },
+    {
+      "company": "Mobile Tech Landscape",
+      "title": "Mobile Developer",
+      "location": "São Paulo, Brazil",
+      "start": "2018-03",
+      "end": "2020-04",
+      "highlights": [
+        "Maintained an educational app and shipped new features with React Native (TypeScript), reaching thousands of users.",
+        "Wrote Jest unit tests; used Firebase for auth, data, and storage.",
+        "Built complex UIs with styled-components and Redux; used Git and Bitbucket; helped with documentation and team support."
+      ]
+    }
+  ]
+}
